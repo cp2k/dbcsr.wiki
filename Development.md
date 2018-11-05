@@ -29,3 +29,38 @@ Links to Git Flow:
 
 * Release tagging happens on the `master` branch.
 * Therefore, directly after a release, add another merge from `develop` to `master` to establish a relationship between tags and commits on `develop` (the `git-flow` tools prefiously mentioned do that automatically when using the `git flow release ...` commands).
+
+## Walkthrough (manual)
+
+The following assumes that you are in an up-to-date clone of `dbcsr` and that the remote pointing to https://github.com/cp2k/dbcsr is called `upstream`.
+
+```console
+$ git checkout -b release-X.Y.Z develop  # create new temp branch based on develop
+$ $EDITOR VERSION  # update the version number
+$ git commit -m "Bump version to X.Y.Z" VERSION
+$ git checkout master
+$ git merge --no-ff release-X.Y.Z  # merge the release branch
+$ git tag -a -m "Version X.Y.Z" vX.Y.Z
+$ git checkout develop
+$ git merge --no-ff master  # merge the master into develop to ensure common ancestry
+$ git push --atomic --follow-tags upstream master develop  # push the two branches
+$ git branch -d release-X.Y.Z
+```
+
+## Walkthrough (with git-flow tools)
+
+Using the [git-flow tools](https://github.com/petervanderdoes/gitflow-avh), the process is a bit easier:
+
+```console
+$ git flow release start X.Y.Z
+$ $EDITOR VERSION  # update the version number
+$ git commit -m "Bump version to X.Y.Z" VERSION
+$ git flow release finish X.Y.Z
+$ git push --atomic --follow-tags upstream master develop  # push the two branches
+```
+
+## Release on GitHub
+
+* GitHub does a release on https://github.com/cp2k/dbcsr/releases for each tag
+* TravisCI is setup to build a complete tarball including all submodules for each tag and upload it as a draft
+* After this is done, you have to update the release information for the release (update the changelog, etc.) and toggle the flag to mark is as a non-draft.
