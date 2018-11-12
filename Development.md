@@ -36,7 +36,7 @@ The following assumes that you are in an up-to-date clone of `dbcsr` and that th
 
 ```console
 $ git checkout -b release-X.Y.Z develop  # create new temp branch based on develop
-$ $EDITOR VERSION  # update the version number
+$ $EDITOR VERSION  # update the version number and the release date
 $ git commit -m "Bump version to X.Y.Z" VERSION
 $ git checkout master
 $ git merge --no-ff release-X.Y.Z  # merge the release branch
