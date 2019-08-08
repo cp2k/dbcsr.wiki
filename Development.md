@@ -64,3 +64,31 @@ $ git push --atomic --follow-tags upstream master develop  # push the two branch
 * GitHub does a release on https://github.com/cp2k/dbcsr/releases for each tag
 * TravisCI is setup to build a complete tarball including all submodules for each tag and upload it as a draft
 * After this is done, you have to update the release information for the release (update the changelog, etc.) and toggle the flag to mark is as a non-draft.
+
+## pre-commit hooks
+
+We're using the https://pre-commit.com/ project to manage pre-commit hooks. Those hooks will also be executed by the CI, but it is highly recommended to enable them locally.
+
+To install them you need Python and the `pip` command (usually already installed). To install the `pre-commit` command itself, use `pip`:
+
+```console
+$ pip install pre-commit
+```
+
+you may have to specify the `--user` option if you get an error message for not having sufficient permissions.
+
+Afterwards run the following **once** in your clone of DBCSR (if you `clone` again you have to run this command again, but not when switching or creating branches):
+
+```console
+$ pre-commit install
+```
+
+Afterwards, `git` will automatically run all our required hooks on each commit on the files to be committed and refuse the commit if one or more of the checks failed.
+
+*Note*: Some of the checks may also modify the files. If that happens you should check the changes using `git diff` and then use `git add` to incorporate them into your commit before trying `git commit` again.
+
+Should you already have committed without the hooks and the CI complains about your commits, then run the following to check all files:
+
+```console
+$ pre-commit run --all-files
+```
