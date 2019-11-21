@@ -1,10 +1,10 @@
 # Jenkins @ CSCS
 
-While the setup of the Travis CI is straightforward and public documentation available is the CI setup at CSCS a bit more complicated since the CI is not public.
+While the setup of the Travis CI is straightforward and public documentation available is the CI setup at CSCS a bit more complicated since the CI is not public (to access the CI server a port forward through CSCS is needed, yikes).
 
 ## Components
 
-* [Jenkins@CSCS](https://user.cscs.ch/tools/continuous/) ... polls the repository via the [GitHub Pull Request Builder Plugin](https://wiki.jenkins.io/display/JENKINS/GitHub+pull+request+builder+plugin), has special access to the DBCSR Repository via the `jenkins-cscs` user. Access to the Jenkins itself is limited to CSCS users, the associated project is: `g90`.
+* [Jenkins@CSCS](https://user.cscs.ch/tools/continuous/) ... polls the repository via the [GitHub Pull Request Builder Plugin](https://wiki.jenkins.io/display/JENKINS/GitHub+pull+request+builder+plugin), has special access to the DBCSR Repository via the `jenkins-cscs` user. Access to the Jenkins itself is limited to CSCS users (the associated project is `g90`).
 * the Jenkins pipeline configuration in the repository itself in `.ci/daint.cscs.ch/`
 * the [CSCS Object Storage](https://user.cscs.ch/storage/object_storage/) to exfiltrate the build logs
 
@@ -12,7 +12,7 @@ While the setup of the Travis CI is straightforward and public documentation ava
 
 [Classic Job Page](https://ci.cscs.ch:7000/job/g90/job/DBCSR/) | [Pipeline View](https://ci.cscs.ch:7000/blue/organizations/jenkins/g90%2FDBCSR/activity/)
 
-Please refer to the [CSCS Continuous Integration](https://user.cscs.ch/tools/continuous/) documentation on how to obtain access and the basic setup of a job.
+Please refer to the [CSCS Continuous Integration](https://user.cscs.ch/tools/continuous/) documentation on how to obtain access and the basic setup of a job (we are using a Pipeline, not a classic job).
 
 Additional setup steps:
 
@@ -20,11 +20,11 @@ Additional setup steps:
 * for the Pipeline use `Pipeline script from SCM` and make sure that in `Advanced sub-modules behaviours` the option `Recursively update submodules` option is enabled.
 * since we have multiple CI scripts, change the `Script Path` to `.ci/daint.cscs.ch/Jenkinsfile`
 * ensure that `Lightweight checkout` is disabled
-* add folder-global secret text credentials under the names `swift-s3-access-key` and `swift-s3-secret-key` containing the generated AWS S3 credentials below
+* add folder-global secret text credentials under the names `swift-s3-access-key` and `swift-s3-secret-key` containing the generated AWS S3 credentials (see below)
 
 ## Object Storage setup
 
-Again, management access is only granted to CSCS users, the bucket we use is in the `g90` project, corresponding to the ID `40b5d92b316940098ceb15cf46fb815e`, hence the https://object.cscs.ch/v1/AUTH_40b5d92b316940098ceb15cf46fb815e/dbcsr-artifacts URL for accessing the logs.
+Again, management access is only granted to CSCS users, the bucket we use is in the `g90` project, corresponding to the ID `40b5d92b316940098ceb15cf46fb815e`, hence the URL https://object.cscs.ch/v1/AUTH_40b5d92b316940098ceb15cf46fb815e/dbcsr-artifacts for accessing it.
 
 Use the [CSCS Documentation](https://user.cscs.ch/storage/object_storage/) to get the `swift` command working (for example using the provided `git` repository and a Python `virtualenv`).
 
