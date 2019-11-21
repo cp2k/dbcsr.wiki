@@ -62,4 +62,4 @@ curl -v -X PUT \
 ## Improvements
 
 * We can have only one status URL from the CI on GitHub, meaning that we can't link to both the Pipeline view (live status) and the log output. One way to remedy this is to setup a (single-page) webapp in the object store (see the [OpenStack Static Web](https://docs.openstack.org/ocata/user-guide/cli-swift-static-website.html) documentation) which generates the listing **AND** provides a link to the Pipeline view.
-* The listing is ugly. Update the `listings.css` to make it nicer. And maybe there is even a way to add the URL without a webapp?
+* The listing is ugly. Update the `listings.css` to make it nicer.
