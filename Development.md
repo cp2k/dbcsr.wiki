@@ -35,7 +35,7 @@ Links to Git Flow:
 The following assumes that you are in an up-to-date clone of `dbcsr` and that the remote pointing to https://github.com/cp2k/dbcsr is called `upstream`.
 
 ```console
-$ git checkout -b release-X.Y.Z develop  # create new temp branch based on develop
+$ git checkout -b release-X.Y.Z develop  # create new release branch based on develop, when not using the tip of develop, use a hash instead of "develop"
 $ $EDITOR VERSION  # update the version number and the release date
 $ git commit -m "Bump version to X.Y.Z" VERSION
 $ git checkout master
@@ -53,7 +53,7 @@ $ git branch -d release-X.Y.Z
 Using the [git-flow tools](https://github.com/petervanderdoes/gitflow-avh), the process is a bit easier:
 
 ```console
-$ git flow release start X.Y.Z
+$ git flow release start X.Y.Z  # additionally specify a git commit hash if you do not want to make the release from the tip of develop
 $ $EDITOR VERSION  # update the version number
 $ git commit -m "Bump version to X.Y.Z" VERSION
 $ git flow release finish X.Y.Z
