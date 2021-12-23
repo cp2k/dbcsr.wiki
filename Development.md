@@ -28,7 +28,7 @@ Links to Git Flow:
 # Release procedure
 
 * Release tagging happens on the `master` branch.
-* Therefore, directly after a release, add another merge from `develop` to `master` to establish a relationship between tags and commits on `develop` (the `git-flow` tools prefiously mentioned do that automatically when using the `git flow release ...` commands).
+* Therefore, directly after a release, add another merge from `develop` to `master` to establish a relationship between tags and commits on `develop` (the `git-flow` tools previously mentioned do that automatically when using the `git flow release ...` commands).
 
 ## Walkthrough (manual)
 
@@ -63,7 +63,7 @@ $ git push --atomic --follow-tags upstream master develop  # push the two branch
 ## Release on GitHub
 
 * GitHub does a release on https://github.com/cp2k/dbcsr/releases for each tag
-* TravisCI is setup to build a complete tarball including all submodules for each tag and upload it as a draft
+* CI is setup to build a complete tarball including all submodules for each tag and upload it as a draft
 * After this is done, you have to update the release information for the release (update the changelog, etc.) and toggle the flag to mark is as a non-draft.
 
 ## pre-commit hooks
