@@ -53,7 +53,7 @@ $ git branch -d release-X.Y.Z
 Using the [git-flow tools](https://github.com/petervanderdoes/gitflow-avh), the process is a bit easier:
 
 ```console
-$ git flow release start X.Y.Z  # additionally specify a git commit hash if you do not want to make the release from the tip of develop
+$ git flow release start X.Y.Z
 $ $EDITOR VERSION  # update the version number
 $ git commit -m "Bump version to X.Y.Z" VERSION
 $ git flow release finish X.Y.Z
