@@ -35,17 +35,18 @@ Links to Git Flow:
 The following assumes that you are in an up-to-date clone of `dbcsr` and that the remote pointing to https://github.com/cp2k/dbcsr is called `upstream`.
 
 ```console
-$ git checkout -b release-X.Y.Z develop  # create new release branch based on develop, when not using the tip of develop, use a hash instead of "develop"
+$ DBCSR_VERSION=X.Y.Z
+$ git checkout -b release-${DBCSR_VERSION} develop  # create new release branch based on develop, when not using the tip of develop, use a hash instead of "develop"
 $ $EDITOR VERSION  # update the version number and the release date
-$ git commit -m "Bump version to X.Y.Z" VERSION
+$ git commit -m "Bump version to ${DBCSR_VERSION}" VERSION
 $ git checkout master
-$ git merge --no-ff release-X.Y.Z  # merge the release branch
-$ git tag -a -m "Version X.Y.Z" vX.Y.Z
+$ git merge --no-ff release-${DBCSR_VERSION}  # merge the release branch
+$ git tag -a -m "Version ${DBCSR_VERSION}" v${DBCSR_VERSION}
 $ git checkout develop
 $ git merge --no-ff master  # merge the master into develop to ensure common ancestry
 $ git remote add upstream https://github.com/cp2k/dbcsr.git
 $ git push --atomic --follow-tags upstream master develop  # push the two branches
-$ git branch -d release-X.Y.Z
+$ git branch -d release-${DBCSR_VERSION}
 ```
 
 ## Walkthrough (with git-flow tools)
