@@ -44,7 +44,7 @@ $ git merge --no-ff release-${DBCSR_VERSION}  # merge the release branch
 $ git tag -a -m "Version ${DBCSR_VERSION}" v${DBCSR_VERSION}
 $ git checkout develop
 $ git merge --no-ff master  # merge the master into develop to ensure common ancestry
-$ git remote add upstream https://github.com/cp2k/dbcsr.git
+$ git remote add upstream git@github.com:cp2k/dbcsr.git
 $ git push --atomic --follow-tags upstream master develop  # push the two branches
 $ git branch -d release-${DBCSR_VERSION}
 ```
