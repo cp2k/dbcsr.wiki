@@ -38,6 +38,7 @@ The following assumes that you are in an up-to-date clone of `dbcsr` and that th
 $ DBCSR_VERSION=X.Y.Z
 $ git checkout -b release-${DBCSR_VERSION} develop  # create new release branch based on develop, when not using the tip of develop, use a hash instead of "develop"
 $ $EDITOR VERSION  # update the version number and the release date
+$ $EDITOR tools/fedora/dvcsr.spec  # update the version number `%global soversion 2.10`
 $ git commit -m "Bump version to ${DBCSR_VERSION}" VERSION
 $ git checkout master
 $ git merge --no-ff release-${DBCSR_VERSION}  # merge the release branch
@@ -47,18 +48,6 @@ $ git merge --no-ff master  # merge the master into develop to ensure common anc
 $ git remote add upstream git@github.com:cp2k/dbcsr.git
 $ git push --atomic --follow-tags upstream master develop  # push the two branches
 $ git branch -d release-${DBCSR_VERSION}
-```
-
-## Walkthrough (with git-flow tools)
-
-Using the [git-flow tools](https://github.com/petervanderdoes/gitflow-avh), the process is a bit easier:
-
-```console
-$ git flow release start X.Y.Z
-$ $EDITOR VERSION  # update the version number
-$ git commit -m "Bump version to X.Y.Z" VERSION
-$ git flow release finish X.Y.Z
-$ git push --atomic --follow-tags upstream master develop  # push the two branches
 ```
 
 ## Release on GitHub
