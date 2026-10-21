@@ -50,6 +50,8 @@ $ git push --atomic --follow-tags upstream master develop  # push the two branch
 $ git branch -d release-${DBCSR_VERSION}
 ```
 
+Releases can be packed with the command `git-archive-all ./dbcsr.tar.gz`, which is automatically executed on GitHub (see next section). The command can be `pip|brew install git-archive-all`.
+
 ## Release on GitHub
 
 * GitHub does a release on https://github.com/cp2k/dbcsr/releases for each tag
