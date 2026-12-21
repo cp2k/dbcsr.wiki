@@ -39,7 +39,7 @@ $ DBCSR_VERSION=X.Y.Z
 $ git checkout -b release-${DBCSR_VERSION} develop  # create new release branch based on develop, when not using the tip of develop, use a hash instead of "develop"
 $ $EDITOR tools/fedora/dbcsr.spec  # update the version number `%global soversion X.Y`
 $ $EDITOR CMakeLists.txt # update the version number `VERSION X.Y.Z` 
-$ git commit -m "Bump version to ${DBCSR_VERSION}" tools/fedora/dbcsr.spec
+$ git commit -m "Bump version to ${DBCSR_VERSION}" CMakeLists.txt tools/fedora/dbcsr.spec
 $ git checkout master
 $ git merge --no-ff release-${DBCSR_VERSION}  # merge the release branch
 $ git tag -a -m "Version ${DBCSR_VERSION}" v${DBCSR_VERSION}
