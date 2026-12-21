@@ -37,7 +37,6 @@ The following assumes that you are in an up-to-date clone of `dbcsr` and that th
 ```console
 $ DBCSR_VERSION=X.Y.Z
 $ git checkout -b release-${DBCSR_VERSION} develop  # create new release branch based on develop, when not using the tip of develop, use a hash instead of "develop"
-$ $EDITOR VERSION  # update the version number and the release date
 $ $EDITOR tools/fedora/dbcsr.spec  # update the version number `%global soversion 2.10`
 $ git commit -m "Bump version to ${DBCSR_VERSION}" VERSION tools/fedora/dbcsr.spec
 $ git checkout master
